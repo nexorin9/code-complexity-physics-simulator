@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+
+# Environment files
+.env
+.env.local
+.env.development
+
+# Logs and data
+logs/
+data/
+*.log
+*.tmp
+
+# Build artifacts
+build/
+dist/
+coverage/
+.nyc_output/
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Cache and temp files
+.cache/
+.tmp/
+temp/
+tmp/
+
+# Documentation (WIP) - keep main docs
+# doc/*.md  <- commented out to keep documentation files
+
+# Score.json (round metadata)
+score.json
+
+# Runtime files
+*.pid
+*.seed
+
+# Editor directories
+.DS_Store

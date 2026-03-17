@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Code Complexity Physics Simulator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- 顶部标题栏 -->
+    <header class="header">
+      <h1>代码复杂度物理模拟器</h1>
+      <div class="header-controls">
+        <button id="btn-pause" class="btn btn-small">暂停</button>
+        <button id="btn-restart" class="btn btn-small">重置布局</button>
+        <button id="btn-zoom-fit" class="btn btn-small">适应窗口</button>
+      </div>
+    </header>
+
+    <!-- 主容器 -->
+    <div class="main-container">
+      <!-- 侧边栏 - 图例和控制 -->
+      <aside class="sidebar">
+        <div class="panel">
+          <h2>图例</h2>
+          <div class="legend">
+            <div class="legend-item">
+              <span class="legend-color" style="background: #3498db;"></span>
+              <span>文件 (File)</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-color" style="background: #9b59b6;"></span>
+              <span>类 (Class)</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-color" style="background: #e74c3c;"></span>
+              <span>函数 (Function)</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-color" style="background: #2ecc71;"></span>
+              <span>依赖 (Dependency)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>复杂度范围</h2>
+          <div class="size-scale">
+            <div class="scale-item">
+              <span class="circle small"></span>
+              <span>低复杂度</span>
+            </div>
+            <div class="scale-item">
+              <span class="circle medium"></span>
+              <span>中等复杂度</span>
+            </div>
+            <div class="scale-item">
+              <span class="circle large"></span>
+              <span>高复杂度</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>控制面板</h2>
+          <div class="control-group">
+            <label>
+              <input type="checkbox" id="chk-show-labels" checked>
+              显示标签
+            </label>
+          </div>
+          <div class="control-group">
+            <label>
+              <input type="checkbox" id="chk-interactive" checked>
+              交互模式
+            </label>
+          </div>
+          <div class="control-group">
+            <label>
+              <input type="checkbox" id="chk-collision" checked>
+              碰撞检测
+            </label>
+          </div>
+          <div class="control-group">
+            <label>
+              <span>视图模式</span>
+              <select id="select-mode">
+                <option value="full">详细 (函数/类)</option>
+                <option value="module">模块 (文件)</option>
+                <option value="summary">概览 (仅依赖)</option>
+              </select>
+            </label>
+          </div>
+          <div class="control-group">
+            <label>
+              <span>聚合模式</span>
+              <select id="select-aggregation">
+                <option value="performance">性能优化</option>
+                <option value="aggressive">积极聚类</option>
+                <option value="sampling">节点采样</option>
+                <option value="none">无优化</option>
+              </select>
+            </label>
+          </div>
+        </div>
+      </aside>
+
+      <!-- 图形展示区 -->
+      <main class="graph-container">
+        <div id="graph" class="graph">
+          <svg id="svg-graph">
+            <g id="links-layer"></g>
+            <g id="nodes-layer"></g>
+          </svg>
+        </div>
+        <div class="info-panel" id="info-panel">
+          <div class="info-header">
+            <span class="info-title" id="info-title">节点详情</span>
+            <button class="btn-close" id="btn-close-info">&times;</button>
+          </div>
+          <div class="info-content">
+            <div class="info-field">
+              <span class="field-label">ID:</span>
+              <span class="field-value" id="info-id">-</span>
+            </div>
+            <div class="info-field">
+              <span class="field-label">类型:</span>
+              <span class="field-value" id="info-type">-</span>
+            </div>
+            <div class="info-field">
+              <span class="field-label">复杂度:</span>
+              <span class="field-value" id="info-complexity">-</span>
+            </div>
+            <div class="info-field">
+              <span class="field-label">文件:</span>
+              <span class="field-value" id="info-file">-</span>
+            </div>
+            <div class="info-field">
+              <span class="field-label">行数:</span>
+              <span class="field-value" id="info-linecount">-</span>
+            </div>
+            <div class="info-field">
+              <span class="field-label">依赖数:</span>
+              <span class="field-value" id="info-dependencies">-</span>
+            </div>
+            <div class="info-field">
+              <span class="field-label">原始数量:</span>
+              <span class="field-value" id="stat-original">-</span>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- 底部信息栏 -->
+    <footer class="footer">
+      <div class="stats">
+        <span>节点数: <strong id="stat-nodes">0</strong></span>
+        <span>连接数: <strong id="stat-edges">0</strong></span>
+        <span>原始数量: <strong id="stat-original">0</strong></span>
+        <span>模拟状态: <strong id="stat-simulation">运行中</strong></span>
+      </div>
+      <div class="mode-indicator" id="mode-indicator">
+        模式: 默认
+      </div>
+    </footer>
+
+    <!-- 增强 UI 组件 -->
+    <div id="help-btn-container"></div>
+    <div id="theme-toggle-container"></div>
+    <div id="legend-container"></div>
+  </div>
+
+  <!-- 加载提示 -->
+  <div id="loading" class="loading-overlay">
+    <div class="loading-spinner"></div>
+    <div class="loading-text">正在加载数据...</div>
+  </div>
+
+  <!-- D3.js from CDN -->
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <!-- App script -->
+  <script src="app.js"></script>
+</body>
+</html>

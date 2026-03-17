@@ -1,0 +1,45 @@
+{
+  "includePatterns": [
+    "**/*.js",
+    "**/*.jsx",
+    "**/*.ts",
+    "**/*.tsx",
+    "**/*.py"
+  ],
+  "excludePatterns": [
+    "node_modules/**",
+    "dist/**",
+    "build/**",
+    ".git/**",
+    "coverage/**",
+    "vendor/**",
+    "lib/**"
+  ],
+  "complexityWeights": {
+    "cyclomatic": 1.0,
+    "halstead": 0.5,
+    "loc": 0.2,
+    "commentRatio": 0.1
+  },
+  "forces": {
+    "charge": -500,
+    "linkDistance": 100,
+    "collision": 20,
+    "gravity": 0.1,
+    "linkStrength": 1.0
+  },
+  "analyzer": {
+    "analyzeDependencies": true,
+    "calculateComplexity": true,
+    "maxFiles": 1000
+  },
+  "visualization": {
+    "nodeBaseSize": 5,
+    "nodeSizeScale": 2,
+    "theme": "default"
+  },
+  "report": {
+    "includeDetails": true,
+    "highComplexityThreshold": 20
+  }
+}

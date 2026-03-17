@@ -1,0 +1,46 @@
+{
+  "name": "code-complexity-physics",
+  "version": "0.1.0",
+  "description": "将代码结构（依赖图、AST）映射为物理系统，用物理模拟可视化代码复杂度",
+  "type": "module",
+  "main": "src/index.js",
+  "types": "src/types.ts",
+  "bin": {
+    "ccp": "src/index.js"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.js",
+    "build": "node scripts/build.js",
+    "build:types": "node scripts/build-types.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "start": "node src/server.js",
+    "lint": "echo \"Linting not configured yet\" && exit 0"
+  },
+  "keywords": [
+    "code-analysis",
+    "physics-simulation",
+    "visualization",
+    "complexity",
+    "ast"
+  ],
+  "author": "ChaosForge",
+  "license": "MIT",
+  "dependencies": {
+    "acorn": "^8.12.0",
+    "acorn-walk": "^8.3.2",
+    "chokidar": "^5.0.0",
+    "commander": "^12.1.0",
+    "csv-stringify": "^6.6.0",
+    "d3": "^7.9.0",
+    "express": "^5.2.1",
+    "glob": "^11.0.0"
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^8.57.1",
+    "@typescript-eslint/parser": "^8.57.1",
+    "typescript": "^5.9.3",
+    "vitest": "^1.6.0"
+  }
+}

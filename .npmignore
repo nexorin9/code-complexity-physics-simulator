@@ -1,0 +1,65 @@
+# Dependencies
+node_modules/
+
+# Build artifacts
+dist/
+build/
+*.log
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.temp
+
+# Cache files
+.cache/
+.cache/
+
+# GitHub
+.github/
+
+# Scripts (dev only)
+scripts/dev.js
+scripts/test.js
+
+# Documentation (WIP)
+doc/*.md
+!doc/README.md
+
+# Benchmarks
+benchmarks/
+
+# Test fixtures
+test/fixtures/
+test-projects/
+
+# Public data (generated)
+public/data/*.json
+
+# Debug files
+debug/
+*.debug
